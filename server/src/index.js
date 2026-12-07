@@ -22,6 +22,7 @@ const DATA_DIR = path.resolve(__dirname, "../data");
 const ORDERS_FILE = path.join(DATA_DIR, "orders.json");
 
 const app = express();
+app.disable("x-powered-by");
 const PORT = Number(process.env.PORT || 4000);
 
 // Persist orders cleanly to disk for local/VM resilience
@@ -308,7 +309,7 @@ if (fs.existsSync(CLIENT_DIST)) {
     })
   );
   app.use(express.static(CLIENT_DIST, { maxAge: 0 }));
-  app.get("/{*splat}", (_req, res) => {
+  app.get("*", (_req, res) => {
     res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
     res.sendFile(path.join(CLIENT_DIST, "index.html"));
   });

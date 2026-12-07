@@ -55,6 +55,15 @@ export function WorkflowsShowcase() {
             >
               <div className="relative aspect-[16/9] overflow-hidden border-b border-white/[0.08]">
                 <CinemaViewport preset={PRESET_MAP[pipe.id] || "noir"} />
+                {pipe.image && (
+                  <img
+                    src={pipe.image}
+                    alt={pipe.title}
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45 mix-blend-lighten transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30" />
                 <div className="absolute inset-x-4 top-4 flex items-center justify-between">
                   <span className="rounded-full border border-white/15 bg-black/65 px-3 py-1 font-mono text-[10px] text-zinc-200 backdrop-blur-md">
                     {pipe.tag}

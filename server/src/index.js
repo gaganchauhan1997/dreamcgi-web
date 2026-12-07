@@ -20,6 +20,7 @@ const ROOT_DIR = path.resolve(__dirname, "../..");
 const CLIENT_DIST = path.join(ROOT_DIR, "client/dist");
 const DATA_DIR = path.resolve(__dirname, "../data");
 const ORDERS_FILE = path.join(DATA_DIR, "orders.json");
+const INQUIRIES_FILE = path.join(DATA_DIR, "inquiries.json");
 
 const app = express();
 app.disable("x-powered-by");
@@ -297,6 +298,45 @@ app.get("/api/downloads/:itemId", (req, res) => {
   res.setHeader("Content-Disposition", `attachment; filename="${item.slug}.pdf"`);
   res.setHeader("Cache-Control", "no-store");
   return res.send(pdfBuffer);
+});
+
+app.post("/api/orders/lookup", (req, res) => {
+  const { orderId, email } = req.body || {};
+  const order = orders.get(String(orderId || "").trim());
+  const cleanEmail = String(email || "").trim().toLowerCase();
+  if (!order || order.status !== "paid" || order.email.toLowerCase() !== cleanEmail) {
+    return res.status(404).json({ ok: false, error: "No paid order matched that Order ID and email." });
+  }
+  return res.json({ ok: true, orderId: order.id, email: order.email, paidAt: order.paidAt, ...buildUnlockedBundle(order) });
+});
+
+app.post("/api/inquiries", (req, res) => {
+  const { name, email, projectType, budget, message } = req.body || {};
+  const cleanName = String(name || "").trim();
+  const cleanEmail = String(email || "").trim();
+  const cleanMessage = String(message || "").trim();
+  if (!cleanName || !cleanEmail.includes("@") || cleanMessage.length < 10) {
+    return res.status(400).json({ ok: false, error: "Please enter name, valid email, and project details (10+ chars)." });
+  }
+  const ticketId = `inq_${crypto.randomUUID().slice(0, 10)}`;
+  const entry = {
+    ticketId,
+    name: cleanName.slice(0, 80),
+    email: cleanEmail.slice(0, 120),
+    projectType: String(projectType || "Commercial AI Film").slice(0, 60),
+    budget: String(budget || "Undecided").slice(0, 40),
+    message: cleanMessage.slice(0, 2000),
+    createdAt: new Date().toISOString(),
+  };
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    const existing = fs.existsSync(INQUIRIES_FILE) ? JSON.parse(fs.readFileSync(INQUIRIES_FILE, "utf8")) : [];
+    existing.push(entry);
+    fs.writeFileSync(INQUIRIES_FILE, JSON.stringify(existing, null, 2));
+  } catch (err) {
+    console.error("Failed saving inquiry:", err);
+  }
+  return res.json({ ok: true, ticketId, message: "Studio inquiry received! We will respond within 24 hours." });
 });
 
 // Serve built React frontend when available

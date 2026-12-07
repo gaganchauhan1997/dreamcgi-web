@@ -1,5 +1,12 @@
 export type ProductType = "prompt-pack" | "pdf" | "course";
 
+export interface SampleChapter {
+  chapter: string;
+  title: string;
+  excerpt: string;
+  keyTakeaway: string;
+}
+
 export interface CatalogItem {
   id: string;
   slug: string;
@@ -13,8 +20,10 @@ export interface CatalogItem {
   students: number;
   format: string;
   accent: string;
+  image?: string;
   previewPrompt: string;
   highlights: string[];
+  sampleChapters?: SampleChapter[];
   unlockedPromptCount?: number;
 }
 
@@ -39,6 +48,13 @@ export interface UnlockedItem {
   prompts: UnlockedPrompt[];
 }
 
+export interface SavedOrderRecord {
+  orderId: string;
+  email: string;
+  unlockedAt: string;
+  items: UnlockedItem[];
+}
+
 export interface FlowPipeline {
   id: string;
   tag: string;
@@ -47,12 +63,27 @@ export interface FlowPipeline {
   duration: string;
   lensSpec: string;
   palette: [string, string, string];
+  image?: string;
   nodes: {
     step: string;
     label: string;
     detail: string;
   }[];
   samplePrompt: string;
+}
+
+export interface AcademyLesson {
+  id: string;
+  phase: string;
+  number: string;
+  title: string;
+  duration: string;
+  flowTool: string;
+  summary: string;
+  cameraSpec: string;
+  lightingSpec: string;
+  promptRecipe: string;
+  directorNotes: string[];
 }
 
 declare global {

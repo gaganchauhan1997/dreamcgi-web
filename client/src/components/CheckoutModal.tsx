@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Check, Copy, Download, Loader2, ShieldCheck, Sparkles, Unlock, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { ArrowRight, Check, Copy, Download, Loader2, ShieldCheck, Sparkles, Unlock, X } from "lucide-react";
+import { useStudio } from "../context/StudioContext";
 import type { CatalogItem, UnlockedItem } from "../types";
 
 interface CheckoutModalProps {
@@ -11,12 +13,16 @@ interface CheckoutModalProps {
 }
 
 export function CheckoutModal({ open, items, couponCode, onClose, onClearCart }: CheckoutModalProps) {
+  const { saveUnlockedOrder } = useStudio();
+  const navigate = useNavigate();
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [previewOrderId, setPreviewOrderId] = useState<string | null>(null);
   const [previewAmount, setPreviewAmount] = useState<number>(0);
+  const [unlockedOrderId, setUnlockedOrderId] = useState<string | null>(null);
   const [unlockedItems, setUnlockedItems] = useState<UnlockedItem[] | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -26,6 +32,7 @@ export function CheckoutModal({ open, items, couponCode, onClose, onClearCart }:
     setError(null);
     setPreviewOrderId(null);
     setUnlockedItems(null);
+    setUnlockedOrderId(null);
     onClose();
   };
 
@@ -37,6 +44,18 @@ export function CheckoutModal({ open, items, couponCode, onClose, onClearCart }:
     } catch {
       // ignore
     }
+  };
+
+  const finishUnlock = (orderId: string, unlocked: UnlockedItem[]) => {
+    setUnlockedOrderId(orderId);
+    setUnlockedItems(unlocked);
+    saveUnlockedOrder({
+      orderId,
+      email: email.trim(),
+      unlockedAt: new Date().toISOString(),
+      items: unlocked,
+    });
+    onClearCart();
   };
 
   const startOrder = async (e: React.FormEvent) => {
@@ -60,14 +79,11 @@ export function CheckoutModal({ open, items, couponCode, onClose, onClearCart }:
         throw new Error(data.error || "Failed to initialize checkout.");
       }
 
-      // Free starter download
       if (data.freeUnlock) {
-        setUnlockedItems(data.unlockedItems);
-        onClearCart();
+        finishUnlock(data.orderId, data.unlockedItems);
         return;
       }
 
-      // Live Razorpay checkout when RAZORPAY_KEY_ID is configured
       if (data.mode === "razorpay") {
         if (!window.Razorpay) {
           throw new Error("Razorpay checkout script is still loading. Please retry in a second.");
@@ -97,8 +113,7 @@ export function CheckoutModal({ open, items, couponCode, onClose, onClearCart }:
               if (!verifyResp.ok || !verifyData.ok) {
                 throw new Error(verifyData.error || "Payment verification failed.");
               }
-              setUnlockedItems(verifyData.unlockedItems);
-              onClearCart();
+              finishUnlock(data.orderId, verifyData.unlockedItems);
             } catch (err) {
               setError(err instanceof Error ? err.message : "Verification error");
             } finally {
@@ -110,7 +125,6 @@ export function CheckoutModal({ open, items, couponCode, onClose, onClearCart }:
         return;
       }
 
-      // Preview mode when live Razorpay keys aren't configured in .env yet
       setPreviewOrderId(data.orderId);
       setPreviewAmount(data.totalInr);
     } catch (err) {
@@ -132,9 +146,8 @@ export function CheckoutModal({ open, items, couponCode, onClose, onClearCart }:
       });
       const data = await resp.json();
       if (!resp.ok || !data.ok) throw new Error(data.error || "Unlock failed");
-      setUnlockedItems(data.unlockedItems);
+      finishUnlock(previewOrderId, data.unlockedItems);
       setPreviewOrderId(null);
-      onClearCart();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unlock failed");
     } finally {
@@ -156,13 +169,18 @@ export function CheckoutModal({ open, items, couponCode, onClose, onClearCart }:
 
         {unlockedItems ? (
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 px-3 py-1 font-mono text-xs text-emerald-300">
-              <Unlock className="h-3.5 w-3.5" />
-              <span>STUDIO VAULT UNLOCKED</span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 px-3 py-1 font-mono text-xs text-emerald-300">
+                <Unlock className="h-3.5 w-3.5" />
+                <span>SAVED TO MY STUDIO LIBRARY</span>
+              </span>
+              {unlockedOrderId && (
+                <span className="font-mono text-[11px] text-zinc-400">Order: {unlockedOrderId}</span>
+              )}
             </div>
             <h3 className="mt-3 text-2xl font-semibold text-white">Your PDFs &amp; Google Flow Prompts Are Ready</h3>
             <p className="mt-1 text-xs text-zinc-400">
-              Download your DRM-free PDF guides below or copy the unlocked Google Flow blueprints straight into your studio.
+              Download your PDFs right here or open <strong className="text-zinc-200">My Library</strong> anytime to access them again.
             </p>
 
             <div className="mt-6 space-y-5">
@@ -214,6 +232,20 @@ export function CheckoutModal({ open, items, couponCode, onClose, onClearCart }:
                 </div>
               ))}
             </div>
+
+            <div className="mt-6 flex justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  resetAndClose();
+                  navigate("/library");
+                }}
+                className="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-sky-400/15 px-5 py-2.5 text-xs font-semibold text-sky-200 hover:bg-sky-400/25"
+              >
+                <span>Open My Studio Library</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
         ) : previewOrderId ? (
           <div>
@@ -224,10 +256,9 @@ export function CheckoutModal({ open, items, couponCode, onClose, onClearCart }:
             <h3 className="mt-3 text-xl font-semibold text-white">Razorpay Live Keys Not Configured Yet</h3>
             <p className="mt-2 text-xs leading-relaxed text-zinc-400">
               Order <code className="text-zinc-200">{previewOrderId}</code> (Total:{" "}
-              <strong className="text-white">₹{previewAmount.toLocaleString("en-IN")}</strong>) is ready. Add{" "}
+              <strong className="text-white">₹{previewAmount.toLocaleString("en-IN")}</strong>) is ready. Once you add{" "}
               <code className="text-amber-300">RAZORPAY_KEY_ID</code> &amp;{" "}
-              <code className="text-amber-300">RAZORPAY_KEY_SECRET</code> in <code className="text-zinc-200">.env</code> to
-              enable live Razorpay UPI/Card popups—or test the instant PDF &amp; Google Flow Prompt unlock flow right now:
+              <code className="text-amber-300">RAZORPAY_KEY_SECRET</code>, live UPI/card popups activate automatically—or simulate unlocking into your Studio Library now:
             </p>
             {error && <p className="mt-3 text-xs text-rose-400">{error}</p>}
             <button
@@ -237,7 +268,7 @@ export function CheckoutModal({ open, items, couponCode, onClose, onClearCart }:
               className="mt-5 inline-flex items-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-xs font-semibold text-black hover:bg-amber-300 disabled:opacity-60"
             >
               {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-              <span>Simulate Paid Unlock &amp; Open Vault</span>
+              <span>Simulate Paid Unlock &amp; Save to Library</span>
             </button>
           </div>
         ) : (
@@ -269,7 +300,7 @@ export function CheckoutModal({ open, items, couponCode, onClose, onClearCart }:
 
             <div>
               <label htmlFor="checkout-email" className="mb-1.5 block text-xs font-medium text-zinc-300">
-                Email Address (for PDF license &amp; receipt)
+                Email Address (for PDF license &amp; order lookup)
               </label>
               <input
                 id="checkout-email"

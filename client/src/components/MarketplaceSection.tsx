@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { BookOpen, Check, Eye, FileText, Lock, Search, ShoppingBag, Sparkles, Star, Terminal } from "lucide-react";
+import { BookOpen, Check, Download, Eye, FileText, Lock, Search, ShoppingBag, Sparkles, Star, Terminal } from "lucide-react";
+import { useStudio } from "../context/StudioContext";
 import type { CatalogItem, ProductType } from "../types";
 
 interface MarketplaceSectionProps {
@@ -31,6 +33,7 @@ export function MarketplaceSection({
   onInspectItem,
   onQuickCheckout,
 }: MarketplaceSectionProps) {
+  const { isItemUnlocked } = useStudio();
   const [filter, setFilter] = useState<"all" | ProductType>("all");
   const [query, setQuery] = useState("");
 
@@ -65,7 +68,6 @@ export function MarketplaceSection({
             </p>
           </div>
 
-          {/* Search */}
           <div className="relative w-full max-w-xs">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
             <input
@@ -79,7 +81,6 @@ export function MarketplaceSection({
           </div>
         </div>
 
-        {/* Category Filter Tabs */}
         <div className="mt-8 flex flex-wrap gap-2">
           {FILTERS.map((tab) => {
             const active = filter === tab.id;
@@ -100,11 +101,11 @@ export function MarketplaceSection({
           })}
         </div>
 
-        {/* Product Grid */}
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((item, idx) => {
             const Icon = TYPE_ICON[item.type];
             const inCart = cartIds.includes(item.id);
+            const unlocked = isItemUnlocked(item.id);
             const isFree = item.priceInr === 0;
             const discountPct =
               item.originalPriceInr > item.priceInr
@@ -120,36 +121,46 @@ export function MarketplaceSection({
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className="studio-card flex flex-col justify-between overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1"
               >
-                {/* Top visual ribbon */}
                 <div>
                   <div className="relative overflow-hidden border-b border-white/[0.08] bg-zinc-950 p-5">
+                    {item.image && (
+                      <img
+                        src={item.image}
+                        alt=""
+                        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-luminosity"
+                        loading="lazy"
+                      />
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090c] via-[#09090c]/85 to-transparent" />
                     <div className={`pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${item.accent}`} />
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 font-mono text-[10px] text-zinc-200">
+
+                    <div className="relative flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/70 px-3 py-1 font-mono text-[10px] text-zinc-200 backdrop-blur-md">
                         <Icon className="h-3 w-3 text-amber-300" />
                         <span>{item.badge}</span>
                       </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-amber-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 font-mono text-[11px] text-amber-300">
                         <Star className="h-3 w-3 fill-amber-300 text-amber-300" />
                         {item.rating.toFixed(1)}
                       </span>
                     </div>
 
-                    <h3 className="mt-4 text-lg font-semibold leading-snug text-white">{item.title}</h3>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-400">{item.subtitle}</p>
+                    <h3 className="relative mt-4 text-lg font-semibold leading-snug text-white">{item.title}</h3>
+                    <p className="relative mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-300">{item.subtitle}</p>
                   </div>
 
-                  {/* Prompt Snippet Preview */}
                   <div className="p-5">
                     <div className="rounded-2xl border border-white/[0.07] bg-black/60 p-3.5">
                       <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500 uppercase">
                         <span>Sample Blueprint</span>
-                        {!isFree && (
+                        {unlocked ? (
+                          <span className="text-emerald-400">UNLOCKED</span>
+                        ) : !isFree ? (
                           <span className="inline-flex items-center gap-1 text-amber-300/90">
                             <Lock className="h-2.5 w-2.5" />
                             Full Pack Unlocks
                           </span>
-                        )}
+                        ) : null}
                       </div>
                       <p className="mt-1.5 line-clamp-3 font-mono text-[11px] leading-relaxed text-zinc-300">
                         {item.previewPrompt}
@@ -167,7 +178,6 @@ export function MarketplaceSection({
                   </div>
                 </div>
 
-                {/* Footer / Price & CTA */}
                 <div className="border-t border-white/[0.07] bg-black/30 p-5">
                   <div className="flex items-baseline justify-between">
                     <div className="flex items-baseline gap-2">
@@ -197,7 +207,15 @@ export function MarketplaceSection({
                       <span>Preview</span>
                     </button>
 
-                    {isFree ? (
+                    {unlocked ? (
+                      <Link
+                        to="/library"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-emerald-400 px-4 py-2.5 text-xs font-semibold text-black transition hover:bg-emerald-300"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        <span>Open in Library</span>
+                      </Link>
+                    ) : isFree ? (
                       <button
                         type="button"
                         onClick={() => onQuickCheckout(item)}

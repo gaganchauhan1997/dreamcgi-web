@@ -1,83 +1,62 @@
-import { useEffect, useState } from "react";
-import { FALLBACK_CATALOG, FALLBACK_COUPONS } from "./data/catalog";
-import type { CatalogItem, CouponInfo } from "./types";
+import { useEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { StudioProvider, useStudio } from "./context/StudioContext";
 import { Navbar } from "./components/Navbar";
-import { HeroStudio } from "./components/HeroStudio";
-import { PillarsSection } from "./components/PillarsSection";
-import { WorkflowsShowcase } from "./components/WorkflowsShowcase";
-import { MarketplaceSection } from "./components/MarketplaceSection";
+import { Footer } from "./components/Footer";
 import { ProductModal } from "./components/ProductModal";
 import { CartDrawer } from "./components/CartDrawer";
 import { CheckoutModal } from "./components/CheckoutModal";
-import { TestimonialsAndFaq } from "./components/TestimonialsAndFaq";
-import { Footer } from "./components/Footer";
+import { HomePage } from "./pages/HomePage";
+import { AcademyPage } from "./pages/AcademyPage";
+import { PromptsPage } from "./pages/PromptsPage";
+import { PlaybooksPage } from "./pages/PlaybooksPage";
+import { ShowcasePage } from "./pages/ShowcasePage";
+import { LibraryPage } from "./pages/LibraryPage";
+import { PricingPage } from "./pages/PricingPage";
+import { ContactPage } from "./pages/ContactPage";
 
-export function App() {
-  const [catalog, setCatalog] = useState<CatalogItem[]>(FALLBACK_CATALOG);
-  const [coupons, setCoupons] = useState<CouponInfo[]>(FALLBACK_COUPONS);
-  const [cart, setCart] = useState<CatalogItem[]>([]);
-  const [couponCode, setCouponCode] = useState("");
-  const [cartOpen, setCartOpen] = useState(false);
-  const [inspectedItem, setInspectedItem] = useState<CatalogItem | null>(null);
-  const [checkoutItems, setCheckoutItems] = useState<CatalogItem[] | null>(null);
-
+function ScrollToTop() {
+  const { pathname } = useLocation();
   useEffect(() => {
-    fetch("/api/catalog")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data?.items?.length) setCatalog(data.items);
-        if (data?.coupons?.length) setCoupons(data.coupons);
-      })
-      .catch(() => {
-        // Keep fallback catalog seamlessly if API is offline during static preview
-      });
-  }, []);
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [pathname]);
+  return null;
+}
 
-  const addToCart = (item: CatalogItem) => {
-    setCart((prev) => (prev.some((x) => x.id === item.id) ? prev : [...prev, item]));
-    setCartOpen(true);
-  };
-
-  const removeFromCart = (id: string) => {
-    setCart((prev) => prev.filter((x) => x.id !== id));
-  };
-
-  const handleGrabFreeKit = () => {
-    const freeItem = catalog.find((i) => i.priceInr === 0) || FALLBACK_CATALOG[FALLBACK_CATALOG.length - 1];
-    setCheckoutItems([freeItem]);
-  };
-
-  const scrollToMarketplace = () => {
-    document.getElementById("marketplace")?.scrollIntoView({ behavior: "smooth" });
-  };
+function StudioShell() {
+  const {
+    cart,
+    coupons,
+    couponCode,
+    setCouponCode,
+    cartOpen,
+    setCartOpen,
+    inspectedItem,
+    setInspectedItem,
+    checkoutItems,
+    setCheckoutItems,
+    addToCart,
+    removeFromCart,
+    clearCart,
+  } = useStudio();
 
   return (
-    <div className="cinema-grain min-h-screen bg-[#070709] text-zinc-100">
-      <Navbar
-        cartCount={cart.length}
-        onOpenCart={() => setCartOpen(true)}
-        onGrabFreeKit={handleGrabFreeKit}
-      />
+    <div className="cinema-grain flex min-h-screen flex-col bg-[#070709] text-zinc-100">
+      <ScrollToTop />
+      <Navbar />
 
-      <main>
-        <HeroStudio
-          onExploreStore={scrollToMarketplace}
-          onGrabFreeKit={handleGrabFreeKit}
-        />
-
-        <PillarsSection />
-
-        <WorkflowsShowcase />
-
-        <MarketplaceSection
-          items={catalog}
-          cartIds={cart.map((c) => c.id)}
-          onAddToCart={addToCart}
-          onInspectItem={setInspectedItem}
-          onQuickCheckout={(item) => setCheckoutItems([item])}
-        />
-
-        <TestimonialsAndFaq />
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/academy" element={<AcademyPage />} />
+          <Route path="/prompts" element={<PromptsPage />} />
+          <Route path="/playbooks" element={<PlaybooksPage />} />
+          <Route path="/showcase" element={<ShowcasePage />} />
+          <Route path="/library" element={<LibraryPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
       </main>
 
       <Footer />
@@ -109,9 +88,20 @@ export function App() {
         items={checkoutItems || []}
         couponCode={couponCode}
         onClose={() => setCheckoutItems(null)}
-        onClearCart={() => setCart([])}
+        onClearCart={clearCart}
       />
     </div>
   );
 }
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <StudioProvider>
+        <StudioShell />
+      </StudioProvider>
+    </BrowserRouter>
+  );
+}
+
 export default App;

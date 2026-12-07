@@ -10,13 +10,15 @@ export const CATALOG = [
     type: "prompt-pack",
     badge: "Bestseller · Google Flow & Veo 3",
     title: "Google Flow Cinema Prompt Vault (120+ Shot Blueprints)",
-    subtitle: "Camera-blocked, multi-shot Google Flow & Veo prompts engineered for film-grade motion, character consistency, and zero plastic AI look.",
+    subtitle:
+      "Camera-blocked, multi-shot Google Flow & Veo prompts engineered for film-grade motion, character consistency, and zero plastic AI look.",
     priceInr: 1499,
     originalPriceInr: 2999,
     rating: 4.9,
     students: 1420,
     format: "Interactive Prompt Vault + PDF Reference",
     accent: "from-amber-400 via-orange-500 to-rose-500",
+    image: "/images/brutalist-studio.jpg",
     previewPrompt:
       "35mm anamorphic medium tracking shot, rain-slicked Tokyo alley at 02:14 AM, lone cyber-courier in matte waxed trench coat, tungsten sodium backlight piercing drifting mist, slow dolly push-in 40mm Panavision C-Series, subtle halation, 24fps film cadence --no morphing, --no glossy skin",
     highlights: [
@@ -25,34 +27,47 @@ export const CATALOG = [
       "Character Seed & Reference-Frame Continuity system for multi-scene films",
       "Negative-constraint guardrails eliminating flicker, warped hands, and plastic skin",
     ],
+    sampleChapters: [
+      {
+        chapter: "Blueprint 01",
+        title: "Why Most AI Prompts Look Synthetic (And How Camera Grammar Fixes It)",
+        excerpt:
+          "Default AI prompts stack vague adjectives like 'hyperrealistic 8k cinematic masterpiece' which trigger over-sharpened HDR skin and unstable motion. Google Flow responds far better to physical camera constraints: exact focal length (e.g., 40mm Panavision C-Series), one motivated light source (sodium streetlamp or overhead softbox), and a single camera trajectory.",
+        keyTakeaway: "Replace quality buzzwords with lens physics, light temperature (2700K/5600K), and one clean camera vector.",
+      },
+    ],
     unlockedPrompts: [
       {
         title: "01 · Anamorphic Cyber-Noir Dolly Push",
         lens: "40mm Panavision C-Series · 24fps · 2.39:1",
         prompt:
           "35mm anamorphic medium tracking shot, rain-slicked basalt street at 02:14 AM, lone courier in matte charcoal waxed trench coat holding a glowing brass lantern, cool cyan neon bounce from wet asphalt vs warm sodium rim light, slow 15-degree dolly push-in, atmospheric rain streaks, natural film grain, subtle optical halation.",
-        flowNotes: "Use 2 reference frames in Google Flow Ingredients; set camera motion to Slow Push In; lock lighting keyword 'sodium rim light' across all cuts.",
+        flowNotes:
+          "Use 2 reference frames in Google Flow Ingredients; set camera motion to Slow Push In; lock lighting keyword 'sodium rim light' across all cuts.",
       },
       {
         title: "02 · Luxury Watch Macro CGI Orbit",
         lens: "100mm Macro Probe · 60fps -> 24fps",
         prompt:
           "Studio macro product cinematography of a brushed titanium tourbillon watch suspended inside dark obsidian water droplets, pinpoint volumetric top-spot light grazing sapphire crystal facets, micro-caustics refracting across black slate, ultra-smooth 90-degree orbital arc, razor-sharp focus pull from crown to escapement.",
-        flowNotes: "Pair with a clean transparent studio reference still in Google Flow Frames-to-Video; keep motion speed conservative to preserve dial numerals.",
+        flowNotes:
+          "Pair with a clean transparent studio reference still in Google Flow Frames-to-Video; keep motion speed conservative to preserve dial numerals.",
       },
       {
         title: "03 · Desert Monolith Aerial Crane Reveal",
         lens: "24mm Wide Prime · Golden Hour",
         prompt:
           "Sweeping helicopter crane ascent starting low over wind-carved crimson sand dunes, rising behind a lone explorer in dusty linen robes toward a colossal matte-black floating geometric monolith casting a kilometer-long shadow at dusk, warm amber horizon haze, Hans Zimmer scale atmosphere, steady gyroscopic horizon.",
-        flowNotes: "Ideal opening shot in Flow Scenebuilder; extend clip using 'Jump To' with reverse crane pull-back for Shot 02.",
+        flowNotes:
+          "Ideal opening shot in Flow Scenebuilder; extend clip using 'Jump To' with reverse crane pull-back for Shot 02.",
       },
       {
         title: "04 · Commercial Perfume Liquid Explosion",
         lens: "85mm Phantom High-Speed · 120fps",
         prompt:
           "Ultra-high-speed commercial studio shot, amber glass fragrance bottle emerging cleanly from an explosive crown of molten gold liquid and fine mist particles against a pitch-black cyclorama, crisp rim specular highlights, slow-motion fluid ribbons suspended mid-air, luxury editorial color grade.",
-        flowNotes: "Feed front-label product PNG as Start Frame in Google Flow; describe only fluid and lighting motion, never alter bottle typography.",
+        flowNotes:
+          "Feed front-label product PNG as Start Frame in Google Flow; describe only fluid and lighting motion, never alter bottle typography.",
       },
     ],
   },
@@ -62,13 +77,15 @@ export const CATALOG = [
     type: "pdf",
     badge: "94-Page Digital PDF",
     title: "The Google Flow & AI Cinematography Bible (2026 Edition)",
-    subtitle: "Complete downloadable PDF playbook covering Scenebuilder, Ingredients-to-Video, camera grammar, lighting physics, and color pipelines.",
+    subtitle:
+      "Complete downloadable PDF playbook covering Scenebuilder, Ingredients-to-Video, camera grammar, lighting physics, and color pipelines.",
     priceInr: 799,
     originalPriceInr: 1599,
     rating: 4.9,
     students: 2150,
     format: "DRM-Free Searchable PDF (94 Pages + Cheat Sheets)",
     accent: "from-sky-400 via-cyan-400 to-indigo-500",
+    image: "/images/brutalist-studio.jpg",
     previewPrompt:
       "Chapter 04 Blueprint: [Shot Size] + [Lens & Sensor] + [Subject Silhouette & Wardrobe] + [Key/Fill Lighting Ratio] + [Camera Vector] + [Atmospheric Medium] + [Color Grade].",
     highlights: [
@@ -76,6 +93,22 @@ export const CATALOG = [
       "Google Flow Scenebuilder workflow: chaining 8-second cuts into cohesive 3-minute short films",
       "Consistent Character & Wardrobe locking formula using 3-angle reference sheets",
       "Audio & SFX timing checklist for dialogue, foley, and DaVinci Resolve finishing",
+    ],
+    sampleChapters: [
+      {
+        chapter: "Chapter 01",
+        title: "The 7-Layer Google Flow Shot Formula",
+        excerpt:
+          "Every cohesive AI film shot follows an explicit hierarchy: (1) Shot Scale & Framing, (2) Lens & Aspect, (3) Subject Micro-Action, (4) Motivated Lighting Geometry, (5) Atmospheric Medium, (6) Single Camera Trajectory, and (7) Film Stock & Texture Restraint. Keeping this order consistent lets Google Flow prioritize silhouette and motion before color grading.",
+        keyTakeaway: "Order matters: describe framing and lighting geometry before atmospheric haze or film grain.",
+      },
+      {
+        chapter: "Chapter 04",
+        title: "Character Continuity Across 12+ Scenebuilder Cuts",
+        excerpt:
+          "To prevent face drift between wide shots and close-ups, generate a neutral 3-angle character turnaround sheet on flat overcast lighting first. Feed that sheet into Google Flow Ingredients alongside an explicit wardrobe anchor (collar cut, fabric weave, hair parting) repeated verbatim in every shot prompt.",
+        keyTakeaway: "Never rely on character names alone—lock fabric texture, hair silhouette, and lighting temperature verbatim.",
+      },
     ],
     unlockedPrompts: [
       {
@@ -93,20 +126,31 @@ export const CATALOG = [
     type: "course",
     badge: "Flagship Academy · 18 Modules",
     title: "AI Filmmaking & Commercial CGI Studio Masterclass",
-    subtitle: "Learn end-to-end AI cinema production from scratch: script breakdown, Google Flow pipelines, Morphic-style frame compositing, and client pitching.",
+    subtitle:
+      "Learn end-to-end AI cinema production from scratch: script breakdown, Google Flow pipelines, Morphic-style frame compositing, and client pitching.",
     priceInr: 3999,
     originalPriceInr: 7999,
     rating: 5.0,
     students: 680,
     format: "18 HD Video Modules + Project Files + Lifetime Updates",
     accent: "from-violet-400 via-fuchsia-400 to-amber-300",
+    image: "/images/macro-watch.jpg",
     previewPrompt:
-      "Module 07 Live Breakdown: Turning a 1-page brand brief into a 45-second ₹1.5L commercial pitch reel using Google Flow Scenebuilder + Resolve ACEScct.",
+      "Module 07 Live Breakdown: Turning a 1-page brand brief into a 45-second commercial pitch reel using Google Flow Scenebuilder + Resolve ACEScct.",
     highlights: [
       "18 step-by-step studio lessons (beginner to commercial AI director level)",
       "Real client ad breakdown: automotive, luxury watch, SaaS launch film & sci-fi trailer",
       "Includes Google Flow Cinema Prompt Vault + Director Bible PDF free inside",
       "Pricing, licensing, and client delivery templates for Indian & global brands",
+    ],
+    sampleChapters: [
+      {
+        chapter: "Module 07",
+        title: "Pitching & Pricing Commercial AI Films for Brands",
+        excerpt:
+          "Brands don't buy AI clips—they buy creative direction, shot consistency, typography discipline, and fast turnaround. Inside Module 07 we dissect a 45-second luxury watch pitch: pre-viz moodboard, Start-Frame PNG preservation in Google Flow, Resolve halation pass, and tiered licensing rates.",
+        keyTakeaway: "Sell complete story-driven 30–45s spots with locked product typography, not raw clips.",
+      },
     ],
     unlockedPrompts: [
       {
@@ -124,19 +168,30 @@ export const CATALOG = [
     type: "prompt-pack",
     badge: "Agency Pack · 60 Prompts",
     title: "High-Ticket Brand & Product Commercials for Google Flow",
-    subtitle: "Ready-to-shoot prompts for skincare, sneakers, tech hardware, luxury beverages, and automotive hero spots.",
+    subtitle:
+      "Ready-to-shoot prompts for skincare, sneakers, tech hardware, luxury beverages, and automotive hero spots.",
     priceInr: 999,
     originalPriceInr: 1999,
     rating: 4.8,
     students: 890,
     format: "60 Commercial Prompts + Shot List PDF",
     accent: "from-emerald-400 via-teal-400 to-cyan-500",
+    image: "/images/macro-watch.jpg",
     previewPrompt:
       "120fps tabletop motion-control whip pan across matte ceramic earbuds resting on travertine stone, warm morning window gobo shadows, subtle dust motes...",
     highlights: [
       "60 agency-tested prompts built specifically for commercial product reveals",
       "Exact tabletop motion-control & phantom high-speed camera directives",
       "Product-label preservation tips using Google Flow Start/End frame anchors",
+    ],
+    sampleChapters: [
+      {
+        chapter: "Agency Playbook",
+        title: "Preserving Product Logos During High-Speed Camera Moves",
+        excerpt:
+          "Fast orbital moves frequently warp brand typography on bottles and watches. Keep Start Frame fidelity intact by anchoring a crisp front-lit packshot PNG and limiting camera motion to clean linear sliders or subtle 30-degree arcs.",
+        keyTakeaway: "Use linear slider pushes over aggressive 360 orbits whenever a label faces the lens.",
+      },
     ],
     unlockedPrompts: [
       {
@@ -161,19 +216,30 @@ export const CATALOG = [
     type: "pdf",
     badge: "48-Page Visual Guide PDF",
     title: "Volumetric Lighting & Color Psychology for AI Directors",
-    subtitle: "Master motivated lighting, split-toning, Kodak 2383 look emulation, and optical lens imperfections in your prompts.",
+    subtitle:
+      "Master motivated lighting, split-toning, Kodak 2383 look emulation, and optical lens imperfections in your prompts.",
     priceInr: 499,
     originalPriceInr: 999,
     rating: 4.9,
     students: 1120,
     format: "Downloadable Illustrated PDF (48 Pages)",
     accent: "from-rose-400 via-pink-500 to-purple-500",
+    image: "/images/brutalist-studio.jpg",
     previewPrompt:
       "Lighting Recipe — Chiaroscuro Studio Portrait: Single 4x4 diffused overhead softbox, negative fill camera-left, 3200K warm practical kicker behind shoulder...",
     highlights: [
       "32 named lighting setups translated directly into Google Flow prompt phrasing",
       "Film stock & lens recipe cheat sheet (Cooke S4, Panavision C-Series, 16mm Vision3)",
       "How to fix flat AI midtones and synthetic saturation before post-production",
+    ],
+    sampleChapters: [
+      {
+        chapter: "Setup 09",
+        title: "Motivated Dual-Temperature Night Exteriors (2700K vs 5600K)",
+        excerpt:
+          "Flat single-color lighting screams 'AI render'. Pair a warm 2700K interior source (dashboard glow, tungsten lamp, firelight) on skin tones against a cool 5600K ambient exterior (rain reflections, blue hour sky) for instant three-dimensional depth.",
+        keyTakeaway: "Always name two opposing Kelvin color temperatures and their physical sources.",
+      },
     ],
     unlockedPrompts: [
       {
@@ -191,19 +257,30 @@ export const CATALOG = [
     type: "pdf",
     badge: "Free Starter Kit",
     title: "Google Flow Quickstart & 10 Signature Cinema Prompts",
-    subtitle: "Try Dream CGI free: instant downloadable PDF quickstart + 10 production-ready Google Flow prompts with camera blocking notes.",
+    subtitle:
+      "Try Dream CGI free: instant downloadable PDF quickstart + 10 production-ready Google Flow prompts with camera blocking notes.",
     priceInr: 0,
     originalPriceInr: 499,
     rating: 4.9,
     students: 5400,
     format: "Instant Free PDF + 10 Unlocked Prompts",
     accent: "from-zinc-200 via-zinc-400 to-zinc-200",
+    image: "/images/brutalist-studio.jpg",
     previewPrompt:
       "24mm wide establishing shot, brutalist concrete cliffside studio overlooking stormy North Sea at blue hour, warm interior firelight spilling onto wet glass...",
     highlights: [
       "100% free instant download — test our PDF quality & Google Flow prompt structure first",
       "10 copy-paste Google Flow prompts with lens, motion, and continuity annotations",
       "Quickstart checklist for framing, pacing, and avoiding AI motion artifacts",
+    ],
+    sampleChapters: [
+      {
+        chapter: "Quickstart",
+        title: "Your First Cohesive 3-Shot Google Flow Sequence",
+        excerpt:
+          "Start wide (24mm) to lock location geometry, cut to a medium tracking shot (40mm) carrying the exact same practical light source, and finish with a slow macro push (85mm) where motion slows down cleanly.",
+        keyTakeaway: "Wide -> Medium -> Macro progression feels intentional and minimizes temporal distortion.",
+      },
     ],
     unlockedPrompts: [
       {

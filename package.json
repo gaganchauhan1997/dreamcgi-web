@@ -1,0 +1,16 @@
+{
+  "name": "dreamcgi-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dream CGI — Morphic-inspired AI Filmmaking Academy, PDF Playbooks & Google Flow Prompt Marketplace (www.dreamcgi.com)",
+  "scripts": {
+    "dev": "pnpm --filter @dreamcgi/server dev",
+    "dev:client": "pnpm --filter @dreamcgi/client dev",
+    "build": "pnpm --filter @dreamcgi/client build",
+    "start": "pnpm --filter @dreamcgi/server start",
+    "typecheck": "pnpm --filter @dreamcgi/client typecheck"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

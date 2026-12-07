@@ -1,0 +1,17 @@
+[Unit]
+Description=Dream CGI Studio Web & Razorpay API Server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/var/www/dreamcgi-web/server
+EnvironmentFile=/var/www/dreamcgi-web/.env
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

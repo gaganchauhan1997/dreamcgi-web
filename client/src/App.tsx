@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
 import { ArrowLeft, Film } from "lucide-react";
 import { StudioProvider, useStudio } from "./context/StudioContext";
@@ -186,13 +186,47 @@ export function StudioShell() {
   );
 }
 
+class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean; message: string }> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false, message: "" };
+  }
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, message: error?.message || "Unexpected rendering error" };
+  }
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("Dream CGI boundary caught:", error, info);
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex min-h-screen flex-col items-center justify-center bg-[#070709] p-6 text-center text-zinc-100">
+          <h1 className="text-2xl font-semibold text-white">Dream CGI Studio</h1>
+          <p className="mt-2 max-w-md text-xs text-zinc-400">{this.state.message}</p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="mt-5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-black"
+          >
+            Reload Studio
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export function App() {
+  const baseUrl = (typeof import.meta !== "undefined" && import.meta.env?.BASE_URL) || "/";
   return (
-    <BrowserRouter>
-      <StudioProvider>
-        <StudioShell />
-      </StudioProvider>
-    </BrowserRouter>
+    <AppErrorBoundary>
+      <BrowserRouter basename={baseUrl}>
+        <StudioProvider>
+          <StudioShell />
+        </StudioProvider>
+      </BrowserRouter>
+    </AppErrorBoundary>
   );
 }
 

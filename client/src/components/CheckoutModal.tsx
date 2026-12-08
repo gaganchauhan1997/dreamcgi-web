@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { useStudio } from "../context/StudioContext";
+import { buildStaticOrderRecord, isJsonContentType } from "../lib/staticCheckout";
 import type {
   CatalogItem,
   PaymentMethod,
@@ -52,7 +53,7 @@ export function CheckoutModal({
   onClearCart,
   isCartCheckout = false,
 }: CheckoutModalProps) {
-  const { saveUnlockedOrder, computePricing } = useStudio();
+  const { catalog, saveUnlockedOrder, computePricing } = useStudio();
   const navigate = useNavigate();
 
   const [name, setName] = useState("");
@@ -62,6 +63,7 @@ export function CheckoutModal({
   const [error, setError] = useState<string | null>(null);
   const [previewOrderId, setPreviewOrderId] = useState<string | null>(null);
   const [previewAmount, setPreviewAmount] = useState<number>(0);
+  const [staticPreviewMode, setStaticPreviewMode] = useState(false);
   const [unlockedOrderId, setUnlockedOrderId] = useState<string | null>(null);
   const [unlockedItems, setUnlockedItems] = useState<UnlockedItem[] | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -128,6 +130,36 @@ export function CheckoutModal({
     setError(null);
     setLoading(true);
 
+    const pricing = computePricing(items, couponCode);
+    const enterStaticPreview = () => {
+      const staticOrder = buildStaticOrderRecord({
+        items,
+        catalog,
+        pricing,
+        couponCode,
+        name,
+        email,
+        paymentMethod,
+      });
+      if (staticOrder.freeUnlock) {
+        finishUnlock({
+          orderId: staticOrder.orderId,
+          unlocked: staticOrder.unlockedItems,
+          paymentMode: "free",
+          paymentMethod: "free",
+          purchasedItems: staticOrder.purchasedItems,
+          serverSubtotal: staticOrder.subtotalInr,
+          serverDiscount: staticOrder.discountInr,
+          serverTotal: staticOrder.totalInr,
+          paidAt: staticOrder.paidAt,
+        });
+        return;
+      }
+      setStaticPreviewMode(true);
+      setPreviewOrderId(staticOrder.orderId);
+      setPreviewAmount(staticOrder.totalInr);
+    };
+
     try {
       const resp = await fetch("/api/orders/create", {
         method: "POST",
@@ -140,6 +172,10 @@ export function CheckoutModal({
           paymentMethod,
         }),
       });
+      if (resp.status === 404 || resp.status === 405 || !isJsonContentType(resp)) {
+        enterStaticPreview();
+        return;
+      }
       const data = await resp.json();
       if (!resp.ok || !data.ok) {
         throw new Error(data.error || "Failed to initialize checkout.");
@@ -212,10 +248,15 @@ export function CheckoutModal({
         return;
       }
 
+      setStaticPreviewMode(false);
       setPreviewOrderId(data.orderId);
       setPreviewAmount(data.totalInr);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Checkout failed");
+      if (err instanceof TypeError) {
+        enterStaticPreview();
+      } else {
+        setError(err instanceof Error ? err.message : "Checkout failed");
+      }
     } finally {
       setLoading(false);
     }
@@ -225,12 +266,49 @@ export function CheckoutModal({
     if (!previewOrderId) return;
     setLoading(true);
     setError(null);
+    const completeStaticUnlock = () => {
+      const pricing = computePricing(items, couponCode);
+      const staticOrder = buildStaticOrderRecord({
+        orderId: previewOrderId,
+        items,
+        catalog,
+        pricing,
+        couponCode,
+        name,
+        email,
+        paymentMethod,
+      });
+      finishUnlock({
+        orderId: staticOrder.orderId,
+        unlocked: staticOrder.unlockedItems,
+        paymentMode: staticOrder.paymentMode,
+        paymentMethod: staticOrder.paymentMethod,
+        purchasedItems: staticOrder.purchasedItems,
+        serverSubtotal: staticOrder.subtotalInr,
+        serverDiscount: staticOrder.discountInr,
+        serverTotal: staticOrder.totalInr,
+        paidAt: staticOrder.paidAt,
+      });
+      setPreviewOrderId(null);
+      setStaticPreviewMode(false);
+    };
+
+    if (staticPreviewMode) {
+      completeStaticUnlock();
+      setLoading(false);
+      return;
+    }
+
     try {
       const resp = await fetch("/api/orders/preview-unlock", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ orderId: previewOrderId, paymentMethod }),
       });
+      if (resp.status === 404 || resp.status === 405 || !isJsonContentType(resp)) {
+        completeStaticUnlock();
+        return;
+      }
       const data = await resp.json();
       if (!resp.ok || !data.ok) throw new Error(data.error || "Unlock failed");
       finishUnlock({

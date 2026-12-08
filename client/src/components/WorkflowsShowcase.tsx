@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, X } from "lucide-react";
 import { FLOW_PIPELINES } from "../data/catalog";
 import { useStudioMotion } from "../hooks/useStudioMotion";
+import { assetUrl } from "../lib/assets";
 import type { FlowPipeline } from "../types";
 import { CinemaViewport, type CinemaPreset } from "./CinemaViewport";
 
@@ -68,7 +69,7 @@ export function WorkflowsShowcase() {
                 <CinemaViewport preset={PRESET_MAP[pipe.id] || "noir"} />
                 {pipe.image && (
                   <img
-                    src={pipe.image}
+                    src={assetUrl(pipe.image)}
                     alt={pipe.title}
                     className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50 mix-blend-lighten transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"

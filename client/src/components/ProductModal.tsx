@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useStudio } from "../context/StudioContext";
 import type { CatalogItem } from "../types";
+import { assetUrl } from "../lib/assets";
 
 export interface ProductModalProps {
   item: CatalogItem | null;
@@ -59,7 +60,7 @@ export function ProductModal({
         {item.image && (
           <div className="relative mb-5 h-36 overflow-hidden rounded-2xl border border-white/10 bg-zinc-950">
             <img
-              src={item.image}
+              src={assetUrl(item.image)}
               alt={item.title}
               className="h-full w-full object-cover opacity-55"
             />

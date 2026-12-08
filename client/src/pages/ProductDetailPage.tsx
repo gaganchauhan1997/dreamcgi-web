@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useStudio } from "../context/StudioContext";
 import { useStudioMotion } from "../hooks/useStudioMotion";
+import { assetUrl } from "../lib/assets";
 import { TrustStrip } from "../components/TrustStrip";
 import type { CatalogItem, ProductType } from "../types";
 
@@ -151,7 +152,7 @@ export function ProductDetailPage() {
               <div className="relative aspect-[16/9] overflow-hidden border-b border-white/[0.08] bg-[#0D0E12]">
                 {item.image && (
                   <img
-                    src={item.image}
+                    src={assetUrl(item.image)}
                     alt={item.title}
                     className="h-full w-full object-cover opacity-85"
                   />
@@ -231,7 +232,7 @@ export function ProductDetailPage() {
                       <div className="flex min-w-0 items-center gap-3.5">
                         {child.image && (
                           <img
-                            src={child.image}
+                            src={assetUrl(child.image)}
                             alt={child.title}
                             className="h-14 w-20 shrink-0 rounded-xl object-cover"
                             loading="lazy"

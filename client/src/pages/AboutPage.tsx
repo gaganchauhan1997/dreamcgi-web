@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Camera, Check, Film, Layers, ShieldCheck, Sparkles } from "lucide-react";
 import { useStudioMotion } from "../hooks/useStudioMotion";
+import { assetUrl } from "../lib/assets";
 import { TrustStrip } from "../components/TrustStrip";
 
 const BENCHMARKS = [
@@ -82,7 +83,7 @@ export function AboutPage() {
             <div className="studio-card overflow-hidden rounded-3xl">
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
-                  src="/assets/media/cinema-hall.png"
+                  src={assetUrl("/assets/media/cinema-hall.png")}
                   alt="Dream CGI theatrical projection showcase"
                   className="h-full w-full object-cover"
                 />
@@ -139,7 +140,7 @@ export function AboutPage() {
         <section data-motion="reveal" className="mt-20 grid gap-6 md:grid-cols-2">
           <div className="studio-card overflow-hidden rounded-3xl">
             <img
-              src="/assets/media/vintage-cinema-camera.png"
+              src={assetUrl("/assets/media/vintage-cinema-camera.png")}
               alt="Cinema camera optics reference"
               className="aspect-[16/9] w-full object-cover"
               loading="lazy"
@@ -162,7 +163,7 @@ export function AboutPage() {
 
           <div className="studio-card overflow-hidden rounded-3xl">
             <img
-              src="/images/brutalist-studio.jpg"
+              src={assetUrl("/images/brutalist-studio.jpg")}
               alt="Brutalist cliffside studio architecture"
               className="aspect-[16/9] w-full object-cover"
               loading="lazy"

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useStudio } from "../context/StudioContext";
 import { useStudioMotion } from "../hooks/useStudioMotion";
+import { assetUrl } from "../lib/assets";
 import { TrustStrip } from "../components/TrustStrip";
 import type { ProductType } from "../types";
 
@@ -187,7 +188,7 @@ export function CartPage() {
                       {fullItem.image && (
                         <Link to={`/product/${fullItem.slug}`} className="shrink-0">
                           <img
-                            src={fullItem.image}
+                            src={assetUrl(fullItem.image)}
                             alt={fullItem.title}
                             className="h-18 w-24 rounded-2xl object-cover"
                             loading="lazy"

@@ -16,6 +16,7 @@ import {
 import { useStudio } from "../context/StudioContext";
 import { useStudioMotion } from "../hooks/useStudioMotion";
 import { TrustStrip } from "../components/TrustStrip";
+import { buildStaticOrderRecord, isJsonContentType } from "../lib/staticCheckout";
 import type { PaymentMethod, SavedOrderRecord } from "../types";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -52,6 +53,7 @@ export function CheckoutPage() {
 
   const navigate = useNavigate();
   const {
+    catalog,
     cart,
     coupons,
     couponCode,
@@ -84,6 +86,7 @@ export function CheckoutPage() {
     orderId: string;
     totalInr: number;
     paymentMethod: "upi" | "card" | "netbanking";
+    staticMode?: boolean;
   } | null>(null);
 
   useEffect(() => {
@@ -176,6 +179,28 @@ export function CheckoutPage() {
     }
 
     setLoading(true);
+    const enterStaticPreview = () => {
+      const staticOrder = buildStaticOrderRecord({
+        items: activeItems,
+        catalog,
+        pricing,
+        couponCode,
+        name,
+        email,
+        paymentMethod,
+      });
+      if (staticOrder.freeUnlock) {
+        completeOrderAndNavigate(staticOrder);
+        return;
+      }
+      setPreviewOrder({
+        orderId: staticOrder.orderId,
+        totalInr: staticOrder.totalInr,
+        paymentMethod,
+        staticMode: true,
+      });
+    };
+
     try {
       const resp = await fetch("/api/orders/create", {
         method: "POST",
@@ -188,6 +213,10 @@ export function CheckoutPage() {
           paymentMethod,
         }),
       });
+      if (resp.status === 404 || resp.status === 405 || !isJsonContentType(resp)) {
+        enterStaticPreview();
+        return;
+      }
       const data = await resp.json();
       if (!resp.ok || !data.ok) {
         throw new Error(data.error || "Failed to initialize Razorpay order.");
@@ -246,7 +275,11 @@ export function CheckoutPage() {
         paymentMethod,
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Checkout failed.");
+      if (err instanceof TypeError) {
+        enterStaticPreview();
+      } else {
+        setError(err instanceof Error ? err.message : "Checkout failed.");
+      }
     } finally {
       setLoading(false);
     }
@@ -256,6 +289,26 @@ export function CheckoutPage() {
     if (!previewOrder) return;
     setLoading(true);
     setError(null);
+    const completeStaticUnlock = () => {
+      const staticOrder = buildStaticOrderRecord({
+        orderId: previewOrder.orderId,
+        items: activeItems,
+        catalog,
+        pricing,
+        couponCode,
+        name,
+        email,
+        paymentMethod: previewOrder.paymentMethod,
+      });
+      completeOrderAndNavigate(staticOrder);
+    };
+
+    if (previewOrder.staticMode) {
+      completeStaticUnlock();
+      setLoading(false);
+      return;
+    }
+
     try {
       const resp = await fetch("/api/orders/preview-unlock", {
         method: "POST",
@@ -265,6 +318,10 @@ export function CheckoutPage() {
           paymentMethod: previewOrder.paymentMethod,
         }),
       });
+      if (resp.status === 404 || resp.status === 405 || !isJsonContentType(resp)) {
+        completeStaticUnlock();
+        return;
+      }
       const data = await resp.json();
       if (!resp.ok || !data.ok) {
         throw new Error(data.error || "Preview unlock failed.");

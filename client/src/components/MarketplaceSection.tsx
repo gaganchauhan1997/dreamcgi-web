@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useStudio } from "../context/StudioContext";
 import { useStudioMotion } from "../hooks/useStudioMotion";
+import { assetUrl } from "../lib/assets";
 import type { CatalogItem, ProductType } from "../types";
 
 export interface MarketplaceSectionProps {
@@ -206,7 +207,7 @@ export function MarketplaceSection({
                     <div className="relative overflow-hidden border-b border-white/[0.08] bg-zinc-950 p-5">
                       {item.image && (
                         <img
-                          src={item.image}
+                          src={assetUrl(item.image)}
                           alt={item.title}
                           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity"
                           loading="lazy"

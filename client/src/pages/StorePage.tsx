@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useStudio } from "../context/StudioContext";
 import { useStudioMotion } from "../hooks/useStudioMotion";
+import { assetUrl } from "../lib/assets";
 import { TrustStrip } from "../components/TrustStrip";
 import type { CatalogItem, ProductType } from "../types";
 
@@ -292,7 +293,7 @@ export function StorePage() {
                     >
                       {item.image && (
                         <img
-                          src={item.image}
+                          src={assetUrl(item.image)}
                           alt={item.title}
                           className="h-full w-full object-cover opacity-75 transition duration-500 group-hover:scale-105 group-hover:opacity-90"
                           loading="lazy"

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, BookOpen, Check, Download, FileText, ShoppingBag, Sparkles } from "lucide-react";
 import { useStudio } from "../context/StudioContext";
 import { useStudioMotion } from "../hooks/useStudioMotion";
+import { assetUrl } from "../lib/assets";
 import { TrustStrip } from "../components/TrustStrip";
 
 export function PlaybooksPage() {
@@ -90,7 +91,7 @@ export function PlaybooksPage() {
             {selectedBook.image && (
               <div className="relative mb-6 aspect-[21/9] overflow-hidden rounded-2xl border border-white/[0.08]">
                 <img
-                  src={selectedBook.image}
+                  src={assetUrl(selectedBook.image)}
                   alt={selectedBook.title}
                   className="h-full w-full object-cover opacity-80"
                   loading="lazy"

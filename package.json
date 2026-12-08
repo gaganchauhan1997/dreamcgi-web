@@ -8,7 +8,8 @@
     "dev:client": "pnpm --filter @dreamcgi/client dev",
     "build": "pnpm --filter @dreamcgi/client build",
     "start": "pnpm --filter @dreamcgi/server start",
-    "typecheck": "pnpm --filter @dreamcgi/client typecheck"
+    "typecheck": "pnpm --filter @dreamcgi/client typecheck",
+    "test": "node --test tests/server.test.mjs tests/storefront.test.mjs tests/compliance.test.mjs tests/challenger.test.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

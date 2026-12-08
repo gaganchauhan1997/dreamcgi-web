@@ -74,7 +74,7 @@ export function verifyRazorpaySignature({ orderId, paymentId, signature }) {
 
 export function verifyWebhookSignature(rawBody, signature) {
   const { webhookSecret } = getRazorpayConfig();
-  if (!webhookSecret || !signature) return false;
+  if (!webhookSecret || !signature || rawBody == null) return false;
   const expected = crypto.createHmac("sha256", webhookSecret).update(rawBody).digest("hex");
   const a = Buffer.from(expected, "utf8");
   const b = Buffer.from(String(signature), "utf8");
@@ -88,7 +88,7 @@ export function createDownloadToken(payload) {
 }
 
 export function verifyDownloadToken(token) {
-  if (!token || !token.includes(".")) return null;
+  if (typeof token !== "string" || !token.includes(".")) return null;
   const [encoded, sig] = token.split(".");
   if (!encoded || !sig) return null;
   const expected = crypto.createHmac("sha256", getDownloadSecret()).update(encoded).digest("base64url");

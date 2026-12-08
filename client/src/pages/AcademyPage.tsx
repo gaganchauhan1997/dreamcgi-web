@@ -1,16 +1,28 @@
-import { useState } from "react";
-import { motion } from "motion/react";
-import { BookOpen, Check, CheckCircle2, Clock, Copy, Film, Play, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, BookOpen, Check, CheckCircle2, Clock, Copy, Film, Play, Sparkles } from "lucide-react";
 import { ACADEMY_LESSONS } from "../data/catalog";
 import { useStudio } from "../context/StudioContext";
+import { useStudioMotion } from "../hooks/useStudioMotion";
 import { CinemaViewport } from "../components/CinemaViewport";
+import { TrustStrip } from "../components/TrustStrip";
 
 const PRESETS: Array<"noir" | "sanctuary" | "monolith" | "macro"> = ["noir", "sanctuary", "monolith", "macro", "noir"];
 
 export function AcademyPage() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  useStudioMotion(containerRef, []);
+
+  const navigate = useNavigate();
   const { catalog, addToCart, setCheckoutItems, completedLessons, toggleLessonComplete, isItemUnlocked } = useStudio();
   const [activeIdx, setActiveIdx] = useState(0);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.title = "AI Filmmaking Academy — Dream CGI";
+    }
+  }, []);
 
   const activeLesson = ACADEMY_LESSONS[activeIdx];
   const masterclass = catalog.find((c) => c.id === "dreamcgi-masterclass-cohort");
@@ -18,6 +30,7 @@ export function AcademyPage() {
   const progressPct = Math.round((completedLessons.length / ACADEMY_LESSONS.length) * 100);
 
   const copyRecipe = async () => {
+    if (typeof navigator === "undefined" || !navigator.clipboard) return;
     try {
       await navigator.clipboard.writeText(activeLesson.promptRecipe);
       setCopied(true);
@@ -28,15 +41,14 @@ export function AcademyPage() {
   };
 
   return (
-    <div className="pt-24 pb-24">
+    <div ref={containerRef} className="organimo-glow pt-24 pb-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+        <div
+          data-motion="hero"
           className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end"
         >
-          <div>
+          <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 font-mono text-[11px] text-amber-300">
               <BookOpen className="h-3.5 w-3.5" />
               <span>DREAM CGI ACADEMY PORTAL</span>
@@ -47,14 +59,14 @@ export function AcademyPage() {
                 Google Flow Direction
               </span>
             </h1>
-            <p className="mt-3 max-w-2xl text-sm text-zinc-400">
+            <p className="mt-3 max-w-2xl text-sm text-zinc-300">
               Preview our structured studio curriculum below. Track lesson progress, study lens &amp; lighting breakdowns,
               and copy production recipes directly into Google Flow.
             </p>
           </div>
 
           {masterclass && (
-            <div className="studio-card flex items-center gap-4 rounded-2xl px-5 py-3.5">
+            <div className="studio-card flex flex-wrap items-center gap-4 rounded-2xl px-5 py-3.5">
               <div>
                 <p className="font-mono text-[10px] text-zinc-400 uppercase">Full 18-Module Cohort</p>
                 <p className="text-lg font-bold text-white">
@@ -64,21 +76,31 @@ export function AcademyPage() {
               {!unlocked && (
                 <button
                   type="button"
-                  onClick={() => setCheckoutItems([masterclass])}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-amber-200"
+                  onClick={() => {
+                    setCheckoutItems([masterclass]);
+                    navigate("/checkout");
+                  }}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-amber-200"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Enroll Now</span>
                 </button>
               )}
+              <Link
+                to={`/product/${masterclass.slug}`}
+                className="inline-flex items-center gap-1 text-xs font-medium text-sky-300 hover:text-sky-200"
+              >
+                <span>Syllabus</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           )}
-        </motion.div>
+        </div>
 
         {/* Interactive Player + Sidebar */}
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           {/* Curriculum Sidebar */}
-          <aside className="space-y-4 lg:col-span-4">
+          <aside className="min-w-0 space-y-4 lg:col-span-4">
             <div className="studio-card rounded-2xl p-4">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-medium text-white">Sample Track Progress</span>
@@ -124,12 +146,12 @@ export function AcademyPage() {
           </aside>
 
           {/* Main Lesson Workspace */}
-          <div className="space-y-6 lg:col-span-8">
+          <div className="min-w-0 space-y-6 lg:col-span-8">
             <div className="studio-card overflow-hidden rounded-3xl">
               <div className="relative aspect-[16/9] border-b border-white/[0.08] bg-black">
                 <CinemaViewport preset={PRESETS[activeIdx] || "noir"} />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
-                <div className="absolute inset-x-5 top-5 flex items-center justify-between font-mono text-[11px]">
+                <div className="absolute inset-x-5 top-5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
                   <span className="rounded-full border border-white/15 bg-black/70 px-3 py-1 text-zinc-200 backdrop-blur-md">
                     {activeLesson.phase}
                   </span>
@@ -138,7 +160,7 @@ export function AcademyPage() {
                   </span>
                 </div>
                 <div className="absolute inset-x-5 bottom-5 flex flex-wrap items-end justify-between gap-4">
-                  <div>
+                  <div className="min-w-0">
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs text-sky-300">
                       <Play className="h-3.5 w-3.5 fill-sky-300" />
                       {activeLesson.flowTool}
@@ -148,7 +170,7 @@ export function AcademyPage() {
                   <button
                     type="button"
                     onClick={() => toggleLessonComplete(activeLesson.id)}
-                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                    className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${
                       completedLessons.includes(activeLesson.id)
                         ? "bg-emerald-400 text-black"
                         : "border border-white/20 bg-black/70 text-white hover:bg-white/15"
@@ -165,21 +187,21 @@ export function AcademyPage() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="rounded-2xl border border-white/[0.08] bg-black/50 p-4">
-                    <p className="font-mono text-[10px] text-zinc-500 uppercase">Camera &amp; Optics Spec</p>
+                    <p className="font-mono text-[10px] text-zinc-400 uppercase">Camera &amp; Optics Spec</p>
                     <p className="mt-1.5 flex items-center gap-2 text-xs font-medium text-white">
-                      <Film className="h-4 w-4 text-amber-300" />
-                      {activeLesson.cameraSpec}
+                      <Film className="h-4 w-4 shrink-0 text-amber-300" />
+                      <span>{activeLesson.cameraSpec}</span>
                     </p>
                   </div>
                   <div className="rounded-2xl border border-white/[0.08] bg-black/50 p-4">
-                    <p className="font-mono text-[10px] text-zinc-500 uppercase">Lighting Setup</p>
+                    <p className="font-mono text-[10px] text-zinc-400 uppercase">Lighting Setup</p>
                     <p className="mt-1.5 text-xs font-medium text-white">{activeLesson.lightingSpec}</p>
                   </div>
                 </div>
 
                 {/* Lesson Prompt Recipe */}
                 <div className="rounded-2xl border border-white/10 bg-black/70 p-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[11px] text-amber-300 uppercase">Lesson Google Flow Prompt</span>
                     <button
                       type="button"
@@ -190,7 +212,9 @@ export function AcademyPage() {
                       <span>{copied ? "Copied" : "Copy Prompt"}</span>
                     </button>
                   </div>
-                  <p className="mt-2.5 font-mono text-xs leading-relaxed text-zinc-200">{activeLesson.promptRecipe}</p>
+                  <p className="mt-2.5 font-mono text-xs leading-relaxed break-words text-zinc-200">
+                    {activeLesson.promptRecipe}
+                  </p>
                 </div>
 
                 {/* Director Takeaways */}
@@ -209,13 +233,17 @@ export function AcademyPage() {
                 {masterclass && !unlocked && (
                   <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-400/25 bg-amber-400/10 p-5">
                     <div>
-                      <p className="text-sm font-semibold text-white">Want all 18 HD modules, Resolve LUTs &amp; Prompt Vault?</p>
-                      <p className="mt-0.5 text-xs text-zinc-300">Includes lifetime updates + commercial client templates.</p>
+                      <p className="text-sm font-semibold text-white">
+                        Want all 18 HD modules, Resolve LUTs &amp; Prompt Vault?
+                      </p>
+                      <p className="mt-0.5 text-xs text-zinc-300">
+                        Includes lifetime updates + commercial client templates.
+                      </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => addToCart(masterclass)}
-                      className="rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black hover:bg-amber-200"
+                      className="min-h-11 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black hover:bg-amber-200"
                     >
                       Add Masterclass to Bag · ₹{masterclass.priceInr.toLocaleString("en-IN")}
                     </button>
@@ -224,6 +252,10 @@ export function AcademyPage() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="mt-14">
+          <TrustStrip />
         </div>
       </div>
     </div>

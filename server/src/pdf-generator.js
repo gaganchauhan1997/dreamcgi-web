@@ -1,7 +1,7 @@
 /**
  * Pure Node.js PDF 1.4 generator (zero external dependencies).
  * Produces clean, valid, multi-page downloadable PDF files containing
- * the purchased Dream CGI playbook, workbook, and Google Flow prompts.
+ * the purchased Dream CGI playbook, workbook, bundle manifest, and Google Flow prompts.
  */
 
 function escapePdfText(str) {
@@ -20,7 +20,8 @@ function escapePdfText(str) {
 }
 
 function wrapText(text, maxChars = 84) {
-  const words = String(text).split(/\s+/);
+  const words = String(text || "").split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [""];
   const lines = [];
   let current = "";
   for (const word of words) {
@@ -37,7 +38,7 @@ function wrapText(text, maxChars = 84) {
   return lines;
 }
 
-export function generateProductPdfBuffer(item, buyerEmail = "creator@dreamcgi.com") {
+export function generateProductPdfBuffer(item, buyerEmail = "creator@dreamcgi.com", options = {}) {
   const pages = [];
   let commands = [];
   let y = 760;
@@ -80,8 +81,25 @@ export function generateProductPdfBuffer(item, buyerEmail = "creator@dreamcgi.co
   y -= 4;
   addParagraph(item.subtitle, { font: "F1", size: 11, leading: 16 });
   y -= 6;
-  addLine(`Edition: ${item.format}  |  Licensed to: ${buyerEmail}`, { font: "F3", size: 9, leading: 16 });
+  addParagraph(`Edition: ${item.format}  |  Licensed to: ${buyerEmail}`, { font: "F3", size: 9, leading: 15 });
   y -= 10;
+
+  if (item.type === "bundle") {
+    const childItems = Array.isArray(options.childItems) ? options.childItems : [];
+    addLine("BUNDLE MANIFEST & INCLUDED STUDIO RELEASES", { font: "F2", size: 12, leading: 20 });
+    if (childItems.length > 0) {
+      for (const child of childItems) {
+        addParagraph(`* ${child.title} (${child.format})`, { font: "F1", size: 10, leading: 15, x: 60 });
+        y -= 2;
+      }
+    } else if (Array.isArray(item.deliverables) && item.deliverables.length > 0) {
+      for (const d of item.deliverables) {
+        addParagraph(`* ${d}`, { font: "F1", size: 10, leading: 15, x: 60 });
+        y -= 2;
+      }
+    }
+    y -= 8;
+  }
 
   addLine("WHAT IS INCLUDED IN THIS STUDIO EDITION", { font: "F2", size: 12, leading: 20 });
   for (const bullet of item.highlights || []) {
@@ -89,19 +107,48 @@ export function generateProductPdfBuffer(item, buyerEmail = "creator@dreamcgi.co
     y -= 2;
   }
 
-  y -= 10;
-  addLine("UNLOCKED GOOGLE FLOW & CINEMA BLUEPRINTS", { font: "F2", size: 12, leading: 20 });
-  y -= 4;
+  if (Array.isArray(item.sampleChapters) && item.sampleChapters.length > 0) {
+    y -= 8;
+    addLine("DIRECTOR NOTES & PLAYBOOK EXCERPTS", { font: "F2", size: 12, leading: 20 });
+    for (const ch of item.sampleChapters) {
+      ensureSpace(70);
+      addParagraph(`${ch.chapter} - ${ch.title}`, { font: "F2", size: 11, leading: 16 });
+      addParagraph(ch.excerpt, { font: "F1", size: 10, leading: 15, x: 60 });
+      addParagraph(`Key Takeaway: ${ch.keyTakeaway}`, { font: "F3", size: 9, leading: 14, x: 60 });
+      y -= 8;
+    }
+  }
 
+  const promptEntries = [];
   for (const entry of item.unlockedPrompts || []) {
-    ensureSpace(90);
-    addParagraph(entry.title, { font: "F2", size: 12, leading: 18 });
-    addLine(`Camera / Spec: ${entry.lens}`, { font: "F3", size: 9, leading: 14, x: 60 });
-    y -= 2;
-    addParagraph(`Prompt: ${entry.prompt}`, { font: "F3", size: 9.5, leading: 14, x: 60 });
-    y -= 2;
-    addParagraph(`Director Notes: ${entry.flowNotes}`, { font: "F1", size: 10, leading: 15, x: 60 });
-    y -= 12;
+    promptEntries.push(entry);
+  }
+  if (item.type === "bundle" && Array.isArray(options.childItems)) {
+    for (const child of options.childItems) {
+      for (const entry of child.unlockedPrompts || []) {
+        promptEntries.push({
+          ...entry,
+          title: `[${child.title}] ${entry.title}`,
+        });
+      }
+    }
+  }
+
+  if (promptEntries.length > 0) {
+    y -= 8;
+    addLine("UNLOCKED GOOGLE FLOW & CINEMA BLUEPRINTS", { font: "F2", size: 12, leading: 20 });
+    y -= 4;
+
+    for (const entry of promptEntries) {
+      ensureSpace(90);
+      addParagraph(entry.title, { font: "F2", size: 12, leading: 18 });
+      addParagraph(`Camera / Spec: ${entry.lens}`, { font: "F3", size: 9, leading: 14, x: 60 });
+      y -= 2;
+      addParagraph(`Prompt: ${entry.prompt}`, { font: "F3", size: 9.5, leading: 14, x: 60 });
+      y -= 2;
+      addParagraph(`Director Notes: ${entry.flowNotes}`, { font: "F1", size: 10, leading: 15, x: 60 });
+      y -= 12;
+    }
   }
 
   y -= 8;
@@ -111,7 +158,7 @@ export function generateProductPdfBuffer(item, buyerEmail = "creator@dreamcgi.co
     size: 9,
     leading: 14,
   });
-  addLine("Dream CGI Independent Studio. Need help? Visit https://www.dreamcgi.com", {
+  addLine("Dream CGI Independent Studio. Commercial Rights Included. https://www.dreamcgi.com", {
     font: "F1",
     size: 9,
     leading: 14,

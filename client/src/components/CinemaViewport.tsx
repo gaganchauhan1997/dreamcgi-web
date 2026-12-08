@@ -1,11 +1,23 @@
 import { useEffect, useRef } from "react";
 
-interface CinemaViewportProps {
-  preset?: "noir" | "monolith" | "macro" | "sanctuary";
+export type CinemaPreset = "noir" | "monolith" | "macro" | "sanctuary";
+
+export interface CinemaViewportProps {
+  preset?: CinemaPreset;
   className?: string;
 }
 
-const PRESETS = {
+const PRESETS: Record<
+  CinemaPreset,
+  {
+    bgTop: string;
+    bgBot: string;
+    beamA: string;
+    beamB: string;
+    flare: string;
+    horizon: number;
+  }
+> = {
   noir: {
     bgTop: "#05070d",
     bgBot: "#090d16",
@@ -33,7 +45,7 @@ const PRESETS = {
   sanctuary: {
     bgTop: "#050912",
     bgBot: "#0b111e",
-    beamA: "rgba(99, 102, 241, 0.3)",
+    beamA: "rgba(167, 139, 250, 0.30)",
     beamB: "rgba(245, 158, 11, 0.28)",
     flare: "rgba(196, 181, 253, 0.45)",
     horizon: 0.64,
@@ -41,30 +53,35 @@ const PRESETS = {
 };
 
 /**
- * Procedural animated cinema canvas rendering volumetric light cones,
- * drifting atmospheric dust motes, anamorphic lens flares, and reflective horizon.
+ * Lightweight 2D procedural cinema viewport & SSR/WebGL fallback.
+ * Respects prefers-reduced-motion (renders single crisp frame without RAF loop).
  */
 export function CinemaViewport({ preset = "noir", className = "" }: CinemaViewportProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const reduceMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     let rafId = 0;
     const cfg = PRESETS[preset];
     const particles = Array.from({ length: 42 }, (_, idx) => ({
-      x: (idx * 73) % 1000 / 1000,
-      y: (idx * 137) % 1000 / 1000,
+      x: ((idx * 73) % 1000) / 1000,
+      y: ((idx * 137) % 1000) / 1000,
       r: 0.7 + (idx % 4) * 0.45,
       vx: 0.00018 + (idx % 5) * 0.00008,
       vy: -0.00012 - (idx % 3) * 0.00005,
       alpha: 0.2 + (idx % 5) * 0.12,
     }));
 
-    const render = (time: number) => {
+    const drawFrame = (time: number) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
       const w = Math.max(320, Math.floor(rect.width * dpr));
@@ -74,7 +91,7 @@ export function CinemaViewport({ preset = "noir", className = "" }: CinemaViewpo
         canvas.height = h;
       }
 
-      const t = time * 0.0006;
+      const t = reduceMotion ? 0 : time * 0.0006;
 
       // Sky / Soundstage Backdrop
       const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
@@ -112,12 +129,11 @@ export function CinemaViewport({ preset = "noir", className = "" }: CinemaViewpo
       ctx.closePath();
       ctx.fill();
 
-      // Focal Subject Silhouette (Monolith / Director / Tourbillon ring depending on preset)
+      // Focal Subject Silhouette
       const cx = w * 0.5;
       const hy = h * cfg.horizon;
       ctx.save();
       if (preset === "macro") {
-        // Luminous watch bezel silhouette
         ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
         ctx.lineWidth = 2.2 * dpr;
         ctx.beginPath();
@@ -129,8 +145,7 @@ export function CinemaViewport({ preset = "noir", className = "" }: CinemaViewpo
         ctx.arc(cx, hy - h * 0.16, h * 0.11, t, t + Math.PI * 1.45);
         ctx.stroke();
       } else if (preset === "monolith") {
-        // Floating obsidian monolith
-        const floatY = Math.sin(t * 1.3) * h * 0.02;
+        const floatY = reduceMotion ? 0 : Math.sin(t * 1.3) * h * 0.02;
         ctx.fillStyle = "rgba(9, 9, 13, 0.94)";
         ctx.strokeStyle = "rgba(251, 146, 60, 0.45)";
         ctx.lineWidth = 1.5 * dpr;
@@ -139,7 +154,6 @@ export function CinemaViewport({ preset = "noir", className = "" }: CinemaViewpo
         ctx.fillRect(cx - mw / 2, hy - mh - h * 0.08 + floatY, mw, mh);
         ctx.strokeRect(cx - mw / 2, hy - mh - h * 0.08 + floatY, mw, mh);
       } else {
-        // Lone director / ronin silhouette
         ctx.fillStyle = "#040406";
         const figH = h * 0.24;
         ctx.beginPath();
@@ -155,7 +169,7 @@ export function CinemaViewport({ preset = "noir", className = "" }: CinemaViewpo
       }
       ctx.restore();
 
-      // Reflective wet stage floor
+      // Reflective stage floor
       const floorGrad = ctx.createLinearGradient(0, hy, 0, h);
       floorGrad.addColorStop(0, "rgba(255,255,255,0.06)");
       floorGrad.addColorStop(0.15, "rgba(15,15,20,0.85)");
@@ -173,20 +187,44 @@ export function CinemaViewport({ preset = "noir", className = "" }: CinemaViewpo
 
       // Drifting atmospheric motes
       for (const p of particles) {
-        p.x = (p.x + p.vx) % 1;
-        p.y = (p.y + p.vy + 1) % 1;
+        if (!reduceMotion) {
+          p.x = (p.x + p.vx) % 1;
+          p.y = (p.y + p.vy + 1) % 1;
+        }
         ctx.fillStyle = `rgba(255, 245, 230, ${p.alpha})`;
         ctx.beginPath();
         ctx.arc(p.x * w, p.y * h * cfg.horizon, p.r * dpr, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      rafId = requestAnimationFrame(render);
+      if (!reduceMotion) {
+        rafId = requestAnimationFrame(drawFrame);
+      }
     };
 
-    rafId = requestAnimationFrame(render);
-    return () => cancelAnimationFrame(rafId);
+    if (reduceMotion) {
+      drawFrame(0);
+    } else {
+      rafId = requestAnimationFrame(drawFrame);
+    }
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [preset]);
 
-  return <canvas ref={canvasRef} className={`block h-full w-full ${className}`} aria-hidden="true" />;
+  return (
+    <div
+      className={`relative h-full w-full overflow-hidden bg-[#070709] ${className}`}
+      style={{
+        backgroundImage:
+          "radial-gradient(60% 60% at 35% 30%, rgba(56,189,248,0.14), transparent 70%), radial-gradient(50% 50% at 70% 45%, rgba(245,158,11,0.14), transparent 70%)",
+      }}
+      aria-hidden="true"
+    >
+      <canvas ref={canvasRef} className="block h-full w-full" />
+    </div>
+  );
 }
+
+export default CinemaViewport;

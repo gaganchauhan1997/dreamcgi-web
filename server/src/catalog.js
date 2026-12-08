@@ -8,6 +8,8 @@ export const CATALOG = [
     id: "flow-cinema-vault-v3",
     slug: "google-flow-cinema-vault-v3",
     type: "prompt-pack",
+    categoryLabel: "Google Flow Prompt Pack",
+    durationOrPages: "120+ Shot Blueprints",
     badge: "Bestseller · Google Flow & Veo 3",
     title: "Google Flow Cinema Prompt Vault (120+ Shot Blueprints)",
     subtitle:
@@ -18,7 +20,7 @@ export const CATALOG = [
     students: 1420,
     format: "Interactive Prompt Vault + PDF Reference",
     accent: "from-amber-400 via-orange-500 to-rose-500",
-    image: "/images/brutalist-studio.jpg",
+    image: "/assets/media/neon-photostudio.png",
     previewPrompt:
       "35mm anamorphic medium tracking shot, rain-slicked Tokyo alley at 02:14 AM, lone cyber-courier in matte waxed trench coat, tungsten sodium backlight piercing drifting mist, slow dolly push-in 40mm Panavision C-Series, subtle halation, 24fps film cadence --no morphing, --no glossy skin",
     highlights: [
@@ -27,6 +29,12 @@ export const CATALOG = [
       "Character Seed & Reference-Frame Continuity system for multi-scene films",
       "Negative-constraint guardrails eliminating flicker, warped hands, and plastic skin",
     ],
+    deliverables: [
+      "JSON Prompt Vault export for rapid Scenebuilder workflows",
+      "DRM-free Searchable Reference PDF with lens & Kelvin lighting tables",
+      "4 annotated multi-cut master shot recipes with Flow continuity notes",
+      "Full commercial client-work usage license",
+    ],
     sampleChapters: [
       {
         chapter: "Blueprint 01",
@@ -34,6 +42,13 @@ export const CATALOG = [
         excerpt:
           "Default AI prompts stack vague adjectives like 'hyperrealistic 8k cinematic masterpiece' which trigger over-sharpened HDR skin and unstable motion. Google Flow responds far better to physical camera constraints: exact focal length (e.g., 40mm Panavision C-Series), one motivated light source (sodium streetlamp or overhead softbox), and a single camera trajectory.",
         keyTakeaway: "Replace quality buzzwords with lens physics, light temperature (2700K/5600K), and one clean camera vector.",
+      },
+      {
+        chapter: "Blueprint 02",
+        title: "Locking Frame Geometry Across Scenebuilder Jump-To Cuts",
+        excerpt:
+          "Carry one motivated light anchor and matching horizon line between Cut 01 and Cut 02. Keep camera speed smooth across cuts—transitioning directly from a static lock-off into an aggressive whip pan causes temporal smearing.",
+        keyTakeaway: "Anchor one shared practical light and match camera energy across adjacent cuts.",
       },
     ],
     unlockedPrompts: [
@@ -75,6 +90,8 @@ export const CATALOG = [
     id: "google-flow-director-bible-pdf",
     slug: "google-flow-director-bible-pdf",
     type: "pdf",
+    categoryLabel: "PDF Playbook",
+    durationOrPages: "94 Pages · Searchable PDF",
     badge: "94-Page Digital PDF",
     title: "The Google Flow & AI Cinematography Bible (2026 Edition)",
     subtitle:
@@ -85,7 +102,7 @@ export const CATALOG = [
     students: 2150,
     format: "DRM-Free Searchable PDF (94 Pages + Cheat Sheets)",
     accent: "from-sky-400 via-cyan-400 to-indigo-500",
-    image: "/images/brutalist-studio.jpg",
+    image: "/assets/media/cinema-lobby.png",
     previewPrompt:
       "Chapter 04 Blueprint: [Shot Size] + [Lens & Sensor] + [Subject Silhouette & Wardrobe] + [Key/Fill Lighting Ratio] + [Camera Vector] + [Atmospheric Medium] + [Color Grade].",
     highlights: [
@@ -93,6 +110,12 @@ export const CATALOG = [
       "Google Flow Scenebuilder workflow: chaining 8-second cuts into cohesive 3-minute short films",
       "Consistent Character & Wardrobe locking formula using 3-angle reference sheets",
       "Audio & SFX timing checklist for dialogue, foley, and DaVinci Resolve finishing",
+    ],
+    deliverables: [
+      "94-page DRM-free searchable Director Bible PDF",
+      "7-Layer Google Flow Shot Formula quick-reference card",
+      "3-Angle Character Turnaround & Wardrobe Anchor checklist",
+      "DaVinci Resolve ACEScct finishing & foley timing template",
     ],
     sampleChapters: [
       {
@@ -124,6 +147,8 @@ export const CATALOG = [
     id: "dreamcgi-masterclass-cohort",
     slug: "dreamcgi-ai-filmmaking-masterclass",
     type: "course",
+    categoryLabel: "AI Filmmaking Academy",
+    durationOrPages: "18 Video Modules · 6.5 Hours",
     badge: "Flagship Academy · 18 Modules",
     title: "AI Filmmaking & Commercial CGI Studio Masterclass",
     subtitle:
@@ -134,7 +159,7 @@ export const CATALOG = [
     students: 680,
     format: "18 HD Video Modules + Project Files + Lifetime Updates",
     accent: "from-violet-400 via-fuchsia-400 to-amber-300",
-    image: "/images/macro-watch.jpg",
+    image: "/assets/media/cinema-hall.png",
     previewPrompt:
       "Module 07 Live Breakdown: Turning a 1-page brand brief into a 45-second commercial pitch reel using Google Flow Scenebuilder + Resolve ACEScct.",
     highlights: [
@@ -143,6 +168,12 @@ export const CATALOG = [
       "Includes Google Flow Cinema Prompt Vault + Director Bible PDF free inside",
       "Pricing, licensing, and client delivery templates for Indian & global brands",
     ],
+    deliverables: [
+      "18-Module Academy curriculum & downloadable Studio Workbook PDF",
+      "Real client ad case-study breakdowns (watch, automotive, SaaS)",
+      "Commercial pitching deck & INR/USD licensing rate card",
+      "Lifetime updates for new Google Flow & Veo model releases",
+    ],
     sampleChapters: [
       {
         chapter: "Module 07",
@@ -150,6 +181,13 @@ export const CATALOG = [
         excerpt:
           "Brands don't buy AI clips—they buy creative direction, shot consistency, typography discipline, and fast turnaround. Inside Module 07 we dissect a 45-second luxury watch pitch: pre-viz moodboard, Start-Frame PNG preservation in Google Flow, Resolve halation pass, and tiered licensing rates.",
         keyTakeaway: "Sell complete story-driven 30–45s spots with locked product typography, not raw clips.",
+      },
+      {
+        chapter: "Module 12",
+        title: "ACEScct Color, Optical Halation & 3-Stem Sound Design",
+        excerpt:
+          "Raw AI renders feel disconnected until graded onto a single print curve. Learn how to match highlight roll-off, add subtle 35mm optical halation, and layer room tone plus foley stems so every cut locks together seamlessly.",
+        keyTakeaway: "Unified print curve + 3-stem audio transforms generated clips into theatrical cinema.",
       },
     ],
     unlockedPrompts: [
@@ -166,6 +204,8 @@ export const CATALOG = [
     id: "flow-ads-commercial-pack",
     slug: "google-flow-commercial-ads-pack",
     type: "prompt-pack",
+    categoryLabel: "Google Flow Prompt Pack",
+    durationOrPages: "60 Commercial Prompts",
     badge: "Agency Pack · 60 Prompts",
     title: "High-Ticket Brand & Product Commercials for Google Flow",
     subtitle:
@@ -183,6 +223,11 @@ export const CATALOG = [
       "60 agency-tested prompts built specifically for commercial product reveals",
       "Exact tabletop motion-control & phantom high-speed camera directives",
       "Product-label preservation tips using Google Flow Start/End frame anchors",
+    ],
+    deliverables: [
+      "60 agency-ready commercial shot blueprints (JSON + PDF)",
+      "Start/End Frame label-preservation guide for consumer brands",
+      "Tabletop macro, liquid splash & low-angle sneaker sprint templates",
     ],
     sampleChapters: [
       {
@@ -214,6 +259,8 @@ export const CATALOG = [
     id: "lighting-luts-pdf-manual",
     slug: "cinematic-lighting-color-pdf",
     type: "pdf",
+    categoryLabel: "PDF Playbook",
+    durationOrPages: "48 Pages · Visual Lighting Guide",
     badge: "48-Page Visual Guide PDF",
     title: "Volumetric Lighting & Color Psychology for AI Directors",
     subtitle:
@@ -224,13 +271,18 @@ export const CATALOG = [
     students: 1120,
     format: "Downloadable Illustrated PDF (48 Pages)",
     accent: "from-rose-400 via-pink-500 to-purple-500",
-    image: "/images/brutalist-studio.jpg",
+    image: "/assets/media/colorful-studio.png",
     previewPrompt:
       "Lighting Recipe — Chiaroscuro Studio Portrait: Single 4x4 diffused overhead softbox, negative fill camera-left, 3200K warm practical kicker behind shoulder...",
     highlights: [
       "32 named lighting setups translated directly into Google Flow prompt phrasing",
       "Film stock & lens recipe cheat sheet (Cooke S4, Panavision C-Series, 16mm Vision3)",
       "How to fix flat AI midtones and synthetic saturation before post-production",
+    ],
+    deliverables: [
+      "48-page illustrated Volumetric Lighting & Color PDF",
+      "32 copy-paste lighting setups (Chiaroscuro, Sodium Rain, Golden Hour)",
+      "Optical lens & print film stock prompt modifier matrix",
     ],
     sampleChapters: [
       {
@@ -255,6 +307,8 @@ export const CATALOG = [
     id: "starter-flow-blueprint-free",
     slug: "free-google-flow-starter-pdf",
     type: "pdf",
+    categoryLabel: "Free Starter PDF",
+    durationOrPages: "18 Pages · Free Instant Kit",
     badge: "Free Starter Kit",
     title: "Google Flow Quickstart & 10 Signature Cinema Prompts",
     subtitle:
@@ -272,6 +326,11 @@ export const CATALOG = [
       "100% free instant download — test our PDF quality & Google Flow prompt structure first",
       "10 copy-paste Google Flow prompts with lens, motion, and continuity annotations",
       "Quickstart checklist for framing, pacing, and avoiding AI motion artifacts",
+    ],
+    deliverables: [
+      "Free 18-page Google Flow Quickstart PDF",
+      "10 production-ready starter prompts in JSON & copyable vault",
+      "3-shot sequence pacing checklist for clean continuity",
     ],
     sampleChapters: [
       {
@@ -299,15 +358,156 @@ export const CATALOG = [
       },
     ],
   },
+  {
+    id: "director-complete-bundle",
+    slug: "dreamcgi-director-complete-bundle",
+    type: "bundle",
+    categoryLabel: "Studio Bundle · Save 36%",
+    durationOrPages: "5 Products Included · Complete Studio Suite",
+    badge: "Studio Bundle · Save ₹2,796",
+    title: "Complete AI Film Director Studio Bundle (All 5 Pro Releases)",
+    subtitle:
+      "Every flagship Dream CGI release in one studio vault: the 18-Module Masterclass, Cinema Prompt Vault, Commercial Ads Pack, 94-Page Director Bible, and Volumetric Lighting Manual.",
+    priceInr: 4999,
+    originalPriceInr: 7795,
+    rating: 5.0,
+    students: 410,
+    format: "All-Access Bundle (Masterclass + 2 Prompt Vaults + 2 PDF Playbooks)",
+    accent: "from-amber-300 via-amber-500 to-sky-400",
+    image: "/assets/media/filmstrip-projector.png",
+    bundleItemIds: [
+      "dreamcgi-masterclass-cohort",
+      "flow-cinema-vault-v3",
+      "google-flow-director-bible-pdf",
+      "flow-ads-commercial-pack",
+      "lighting-luts-pdf-manual",
+    ],
+    previewPrompt:
+      "Complete Director Suite: Unlocks all 18 Academy Modules, 180+ Google Flow & Commercial Shot Blueprints, and 142 pages of searchable cinematography PDF playbooks.",
+    highlights: [
+      "Includes all 5 flagship paid releases with 36% instant bundle savings (extra 20% off with DREAM20)",
+      "18-Module AI Filmmaking & Commercial CGI Studio Masterclass + Workbook PDF",
+      "180+ Google Flow Cinema & Commercial Ad Prompts with JSON Vault exports",
+      "142 total pages across The Director Bible (94p) and Volumetric Lighting Guide (48p)",
+    ],
+    deliverables: [
+      "AI Filmmaking & Commercial CGI Studio Masterclass (18 Modules)",
+      "Google Flow Cinema Prompt Vault (120+ Shot Blueprints)",
+      "The Google Flow & AI Cinematography Bible (94-Page PDF)",
+      "High-Ticket Brand & Product Commercials Pack (60 Prompts)",
+      "Volumetric Lighting & Color Psychology Manual (48-Page PDF)",
+    ],
+    sampleChapters: [
+      {
+        chapter: "Bundle Architecture",
+        title: "End-to-End Pipeline: From Blank Brief to Graded Client Master",
+        excerpt:
+          "Start with the 94-page Director Bible to lock your 7-layer shot grammar, load shot recipes from both Prompt Vaults into Google Flow Scenebuilder, dial in 32 motivated lighting setups, and finish with Module 07–18 Resolve color & agency pitching workflows.",
+        keyTakeaway: "Every unlocked child product appears individually in your Library with instant PDF & JSON exports.",
+      },
+    ],
+    unlockedPrompts: [
+      {
+        title: "Studio Bundle · Master Director Pipeline Key",
+        lens: "All 5 Pro Releases Unlocked",
+        prompt:
+          "Complete Director Workflow: [1. Director Bible 7-Layer Grammar] -> [2. Cinema Vault & Commercial Pack Templates] -> [3. Volumetric Lighting Kelvin Matrix] -> [4. Masterclass Resolve ACEScct & Client Delivery].",
+        flowNotes: "Purchasing this bundle automatically unlocks all 5 individual products inside My Studio Library.",
+      },
+    ],
+  },
+  {
+    id: "commercial-ad-kit-bundle",
+    slug: "dreamcgi-commercial-ad-kit-bundle",
+    type: "bundle",
+    categoryLabel: "Studio Bundle · Save 33%",
+    durationOrPages: "3 Products Included · Agency Ad Kit",
+    badge: "Agency Bundle · Save ₹998",
+    title: "Commercial Brand & Ad Producer Kit (3-Pack Bundle)",
+    subtitle:
+      "Built for freelance AI directors and boutique creative agencies shipping luxury watch, tech hardware, skincare, and automotive commercials.",
+    priceInr: 1999,
+    originalPriceInr: 2997,
+    rating: 4.9,
+    students: 530,
+    format: "3-Product Agency Bundle (2 Prompt Vaults + Lighting PDF)",
+    accent: "from-emerald-400 via-sky-400 to-indigo-500",
+    image: "/assets/media/studio-flood-lights.png",
+    bundleItemIds: [
+      "flow-ads-commercial-pack",
+      "flow-cinema-vault-v3",
+      "lighting-luts-pdf-manual",
+    ],
+    previewPrompt:
+      "Agency Commercial Rig: Combine 120 Cinema Blueprints + 60 Tabletop/Product Commercial Prompts + 32 Volumetric Lighting Recipes in one discounted kit.",
+    highlights: [
+      "Combines Cinema Prompt Vault, Commercial Ads Pack & Volumetric Lighting PDF",
+      "Save ₹998 immediately vs purchasing the 3 commercial kits separately",
+      "180+ shot templates + 32 physical lighting setups for client commercial spots",
+      "Includes downloadable JSON Vaults and DRM-free PDFs for every included kit",
+    ],
+    deliverables: [
+      "High-Ticket Brand & Product Commercials for Google Flow (60 Prompts)",
+      "Google Flow Cinema Prompt Vault (120+ Shot Blueprints)",
+      "Volumetric Lighting & Color Psychology for AI Directors (48-Page PDF)",
+    ],
+    sampleChapters: [
+      {
+        chapter: "Agency Workflow",
+        title: "Pitching & Delivering 30-Second Commercials in 48 Hours",
+        excerpt:
+          "Pair Start-Frame product anchors from the Commercial Ads Pack with dual-temperature lighting physics from the Volumetric Lighting Guide and Scenebuilder transitions from the Cinema Prompt Vault.",
+        keyTakeaway: "All 3 included releases unlock separately in your Digital Library with PDF & JSON exports.",
+      },
+    ],
+    unlockedPrompts: [
+      {
+        title: "Agency Bundle · Commercial Production Checklist",
+        lens: "100mm Macro Probe + 40mm Anamorphic",
+        prompt:
+          "Commercial Pipeline: Lock hero product Start Frame PNG -> Apply dual-temperature rim lighting -> Render 3 linear slider reveals -> Unify print tone curve and audio foley stems.",
+        flowNotes: "Purchasing this bundle unlocks all 3 child products in My Studio Library.",
+      },
+    ],
+  },
 ];
 
-export function getPublicCatalog() {
-  return CATALOG.map(({ unlockedPrompts, ...publicItem }) => ({
+export function getPublicCatalogItem(item) {
+  const { unlockedPrompts, ...publicItem } = item;
+  return {
     ...publicItem,
     unlockedPromptCount: unlockedPrompts.length,
-  }));
+  };
 }
 
-export function getCatalogItem(id) {
-  return CATALOG.find((item) => item.id === id);
+export function getPublicCatalog() {
+  return CATALOG.map((item) => getPublicCatalogItem(item));
+}
+
+export function getCatalogItem(idOrSlug) {
+  if (!idOrSlug) return undefined;
+  const key = String(idOrSlug).trim();
+  return CATALOG.find((item) => item.id === key || item.slug === key);
+}
+
+export function expandBundleItemIds(itemIds) {
+  const expanded = [];
+  const seen = new Set();
+  for (const rawId of itemIds) {
+    const item = getCatalogItem(rawId);
+    if (!item) continue;
+    if (item.type === "bundle" && Array.isArray(item.bundleItemIds) && item.bundleItemIds.length > 0) {
+      for (const childId of item.bundleItemIds) {
+        const child = getCatalogItem(childId);
+        if (child && !seen.has(child.id)) {
+          seen.add(child.id);
+          expanded.push(child.id);
+        }
+      }
+    } else if (!seen.has(item.id)) {
+      seen.add(item.id);
+      expanded.push(item.id);
+    }
+  }
+  return expanded;
 }

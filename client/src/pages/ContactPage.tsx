@@ -1,8 +1,13 @@
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { CheckCircle2, Loader2, Mail, Send } from "lucide-react";
+import { useStudioMotion } from "../hooks/useStudioMotion";
+import { TrustStrip } from "../components/TrustStrip";
 
 export function ContactPage() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  useStudioMotion(containerRef, []);
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [projectType, setProjectType] = useState("Commercial AI Film");
@@ -11,6 +16,12 @@ export function ContactPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [ticketId, setTicketId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.title = "Agency & Studio Inquiries — Dream CGI";
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,9 +45,9 @@ export function ContactPage() {
   };
 
   return (
-    <div className="pt-24 pb-24">
+    <div ref={containerRef} className="organimo-glow pt-24 pb-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+        <div data-motion="hero">
           <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 font-mono text-[11px] text-amber-300">
             <Mail className="h-3.5 w-3.5" />
             <span>STUDIO &amp; AGENCY INQUIRIES</span>
@@ -47,24 +58,25 @@ export function ContactPage() {
               book 1-on-1 training
             </span>
           </h1>
-          <p className="mt-3 text-sm text-zinc-400">
-            Need custom Google Flow commercial production, agency team workshops, or help with your Dream CGI order? Send us a brief below.
+          <p className="mt-3 text-sm text-zinc-300">
+            Need custom Google Flow commercial production, agency team workshops, or help with your Dream CGI order? Send
+            us a brief below or check our <Link to="/faq" className="text-amber-300 underline">FAQ</Link>.
           </p>
-        </motion.div>
+        </div>
 
         <div className="studio-card mt-10 rounded-3xl p-6 sm:p-8">
           {ticketId ? (
             <div className="py-8 text-center">
               <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
               <h2 className="mt-4 text-xl font-semibold text-white">Inquiry Received</h2>
-              <p className="mt-2 text-xs text-zinc-400">
-                Reference Ticket: <code className="font-mono text-amber-300">{ticketId}</code>. Our studio team will reply to{" "}
-                <strong className="text-zinc-200">{email}</strong> within 24 hours.
+              <p className="mt-2 text-xs text-zinc-300">
+                Reference Ticket: <code className="font-mono text-amber-300">{ticketId}</code>. Our studio team will
+                reply to <strong className="text-white">{email}</strong> within 24 hours.
               </p>
               <button
                 type="button"
                 onClick={() => setTicketId(null)}
-                className="mt-6 rounded-full border border-white/15 px-5 py-2 text-xs font-medium text-white hover:bg-white/10"
+                className="mt-6 min-h-11 rounded-full border border-white/15 px-5 py-2 text-xs font-medium text-white hover:bg-white/10"
               >
                 Send Another Inquiry
               </button>
@@ -73,7 +85,7 @@ export function ContactPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="inq-name" className="mb-1.5 block text-xs font-medium text-zinc-300">
+                  <label htmlFor="inq-name" className="mb-1.5 block text-xs font-medium text-zinc-200">
                     Your Name
                   </label>
                   <input
@@ -83,11 +95,11 @@ export function ContactPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Gagan Chauhan"
-                    className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-amber-400/50 focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-amber-400/50 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label htmlFor="inq-email" className="mb-1.5 block text-xs font-medium text-zinc-300">
+                  <label htmlFor="inq-email" className="mb-1.5 block text-xs font-medium text-zinc-200">
                     Work Email
                   </label>
                   <input
@@ -97,21 +109,21 @@ export function ContactPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="studio@company.com"
-                    className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-amber-400/50 focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-amber-400/50 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="inq-type" className="mb-1.5 block text-xs font-medium text-zinc-300">
+                  <label htmlFor="inq-type" className="mb-1.5 block text-xs font-medium text-zinc-200">
                     Inquiry Type
                   </label>
                   <select
                     id="inq-type"
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-amber-400/50 focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-amber-400/50 focus:outline-none"
                   >
                     <option>Commercial AI Film</option>
                     <option>Agency Team Google Flow Workshop</option>
@@ -120,14 +132,14 @@ export function ContactPage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="inq-budget" className="mb-1.5 block text-xs font-medium text-zinc-300">
+                  <label htmlFor="inq-budget" className="mb-1.5 block text-xs font-medium text-zinc-200">
                     Estimated Budget
                   </label>
                   <select
                     id="inq-budget"
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-amber-400/50 focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 text-sm text-white focus:border-amber-400/50 focus:outline-none"
                   >
                     <option>₹25,000 – ₹50,000</option>
                     <option>₹50,000 – ₹2,00,000</option>
@@ -138,7 +150,7 @@ export function ContactPage() {
               </div>
 
               <div>
-                <label htmlFor="inq-msg" className="mb-1.5 block text-xs font-medium text-zinc-300">
+                <label htmlFor="inq-msg" className="mb-1.5 block text-xs font-medium text-zinc-200">
                   Project Brief or Question
                 </label>
                 <textarea
@@ -148,7 +160,7 @@ export function ContactPage() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell us about your film idea, product launch, or training needs..."
-                  className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-amber-400/50 focus:outline-none"
+                  className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-amber-400/50 focus:outline-none"
                 />
               </div>
 
@@ -159,13 +171,17 @@ export function ContactPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-semibold text-black transition hover:bg-amber-200 disabled:opacity-60"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-semibold text-black transition hover:bg-amber-200 disabled:opacity-60"
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 <span>Submit Studio Inquiry</span>
               </button>
             </form>
           )}
+        </div>
+
+        <div className="mt-10">
+          <TrustStrip compact />
         </div>
       </div>
     </div>
